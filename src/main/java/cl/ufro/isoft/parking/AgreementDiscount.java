@@ -1,0 +1,8 @@
+package cl.ufro.isoft.parking;
+
+public class AgreementDiscount {
+
+    public int apply(int fee, String agreement, int purchaseAmount) {
+        return -1;
+    }
+}
