@@ -16,4 +16,19 @@ class AgreementDiscountTest {
     void debeMantenerTarifaSiConvenioEstaVacio() {
         assertEquals(2400, discount.apply(2400, "", 0));
     }
+
+    @Test
+    void debeAplicarTreintaPorCientoParaStudent() {
+        assertEquals(1680, discount.apply(2400, "STUDENT", 0));
+    }
+
+    @Test
+    void debeAplicarCincuentaPorCientoParaStaff() {
+        assertEquals(600, discount.apply(1200, "STAFF", 0));
+    }
+
+    @Test
+    void debeDescartarDecimalesDelMontoFinal() {
+        assertEquals(10, discount.apply(15, "STUDENT", 0));
+    }
 }
