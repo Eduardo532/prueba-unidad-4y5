@@ -2,6 +2,7 @@ package cl.ufro.isoft.parking;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AgreementDiscountTest {
 
@@ -45,5 +46,25 @@ class AgreementDiscountTest {
     @Test
     void debeAplicarRebajaDespuesDelConvenioYNoSerMenorACero() {
         assertEquals(0, discount.apply(1200, "STAFF", 25000));
+    }
+
+    @Test
+    void debeLanzarExcepcionSiTarifaEsNegativa() {
+        assertThrows(IllegalArgumentException.class, () -> discount.apply(-1, "STUDENT", 0));
+    }
+
+    @Test
+    void debeLanzarExcepcionSiComprasSonNegativas() {
+        assertThrows(IllegalArgumentException.class, () -> discount.apply(2400, null, -1));
+    }
+
+    @Test
+    void debeLanzarExcepcionSiConvenioEsDesconocido() {
+        assertThrows(IllegalArgumentException.class, () -> discount.apply(2400, "VIP", 0));
+    }
+
+    @Test
+    void debeLanzarExcepcionSiConvenioEsSoloEspacios() {
+        assertThrows(IllegalArgumentException.class, () -> discount.apply(2400, "   ", 0));
     }
 }
