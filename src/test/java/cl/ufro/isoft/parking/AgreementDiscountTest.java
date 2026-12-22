@@ -31,4 +31,19 @@ class AgreementDiscountTest {
     void debeDescartarDecimalesDelMontoFinal() {
         assertEquals(10, discount.apply(15, "STUDENT", 0));
     }
+
+    @Test
+    void debeRebajarMilSiComprasSonVeinteMilSinConvenio() {
+        assertEquals(1400, discount.apply(2400, null, 20000));
+    }
+
+    @Test
+    void noDebeRebajarSiComprasSonMenoresAVeinteMil() {
+        assertEquals(1680, discount.apply(2400, "STUDENT", 19999));
+    }
+
+    @Test
+    void debeAplicarRebajaDespuesDelConvenioYNoSerMenorACero() {
+        assertEquals(0, discount.apply(1200, "STAFF", 25000));
+    }
 }
