@@ -34,6 +34,29 @@ Para elegir los casos usé **partición de equivalencia** y **valores límite**,
 
 ## Desafío 2: Caja blanca
 
+![Grafo de flujo de PenaltyCalculator](img/grafo.jpg)
+
+### Complejidad ciclomática
+
+Con los **11 nodos** (`N = 11`), **15 aristas** (`E = 15`) y **5 nodos de decisión** (`P = 5`: nodos `2, 4, 5, 7, 9`, separando el `&&` del `while`):
+
+- **Fórmula 1 (`E - N + 2`):** `15 - 11 + 2 = 6`
+- **Fórmula 2 (`P + 1`):** `5 + 1 = 6`
+- **Fórmula 3 (Regiones):** `5 regiones cerradas + 1 exterior = 6`
+
+**Interpretación:** El resultado `V(G) = 6` muestra que `PenaltyCalculator.calculate` tiene una complejidad ciclomática **baja** (menor o igual a 10, por lo que es manejable y mantenible), y nos indica que necesitamos **6 caminos independientes** (y por lo tanto 6 casos de prueba) para cubrir toda su lógica de decisión.
+
+### Caminos independientes y casos de prueba
+
+| Camino | Recorrido de nodos | Entrada (`excessMinutes`, `repeatOffender`, `reservedZone`) | Esperado | Qué cubre |
+|--------|--------------------|-------------------------------------------------------------|----------|-----------|
+| C1 | `1 → 2 → 11` | `0`, `false`, `false` | `0` | Sin exceso de tiempo (`2 → 11`). |
+| C2 | `1 → 2 → 3 → 4 → 7 → 8 → 11` | `30`, `false`, `true` | `15000` | Multa base + zona reservada (`7 → 8`). |
+| C3 | `1 → 2 → 3 → 4 → 7 → 9 → 10 → 11` | `30`, `true`, `false` | `9000` | Multa base + reincidencia (`9 → 10`). |
+| C4 | `1 → 2 → 3 → 4 → 7 → 9 → 11` | `30`, `false`, `false` | `5000` | Solo multa base, sin recargos (`9 → 11`). |
+| C5 | `1 → 2 → 3 → 4 → 5 → 6 → 4 → 7 → 9 → 11` | `90`, `false`, `false` | `8000` | Entra una vez al `while` y sale por tiempo `<= 60` (`4 → 7`). |
+| C6 | `1 → 2 → 3 → (4 → 5 → 6) × 5 → 4 → 5 → 7 → 9 → 11` | `400`, `false`, `false` | `20000` | Alcanza el tope de `$20.000` y sale del `while` por `5 → 7`. |
+
 ## Desafío 3: Convenios con TDD
 
 ## Desafío 4: Calidad con SonarQube
