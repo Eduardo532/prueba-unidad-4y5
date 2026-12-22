@@ -59,4 +59,11 @@ Con los **11 nodos** (`N = 11`), **15 aristas** (`E = 15`) y **5 nodos de decisi
 
 ## Desafío 3: Convenios con TDD
 
+Se implementó `AgreementDiscount.apply(int fee, String agreement, int purchaseAmount)` en la rama `feature/tdd` mediante ciclos Red → Green verificables en el historial de commits:
+
+1. **Ciclo 1:** Sin convenio (`null` o `""`) mantiene la tarifa.
+2. **Ciclo 2:** Convenios `STUDENT` (`30 %`) y `STAFF` (`50 %`) descartando decimales del monto final.
+3. **Ciclo 3:** Rebaja de `$1.000` por compras `>= $20.000` después del convenio y tope mínimo `$0`.
+4. **Ciclo 4:** Validación de entradas inválidas (`fee < 0`, `purchaseAmount < 0` y convenio desconocido) lanzando `IllegalArgumentException`.
+
 ## Desafío 4: Calidad con SonarQube
